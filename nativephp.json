@@ -45,5 +45,34 @@
             "pods": []
         }
     },
-    "events": []
+    "events": [],
+    "supernative": {
+        "label": "Browser",
+        "description": "Opens links in the phone's browser",
+        "provider": "Native\\Mobile\\Providers\\BrowserServiceProvider",
+        "free": true,
+        "values": [],
+        "actions": [
+            {
+                "key": "open_link",
+                "label": "Open a link",
+                "group": "Open",
+                "params": [
+                    {
+                        "name": "url",
+                        "label": "Link",
+                        "type": "url",
+                        "tokens": true
+                    }
+                ],
+                "result": null,
+                "permission": null,
+                "run": "\\Native\\Mobile\\Facades\\Browser::open($p['url'] ?? '')"
+            }
+        ],
+        "permissions": {
+            "ios": {},
+            "android": []
+        }
+    }
 }
